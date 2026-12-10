@@ -23,7 +23,79 @@ their YouTube descriptions. See the 2026-11-24 run section below.
 
 After 07: propose new topics to David instead of repeating.
 
+**LATEST RUN: 2026-12-10.** Series complete through 07; no 08. The open item is David's
+A/B choice (distribution vs new episodes), unanswered since 24 Nov and re-asked 10 Dec.
+Read the 2026-12-10 section below before doing anything in this lane.
+
 Scene starts for 06 (30 fps): 0.000, 10.600, 33.133, 56.567, 79.333, 100.000 s; total 116.667 s.
+
+## 2026-12-10 run: still no video 08, and the lane is now blocked on David, not on Andrea
+
+**Third consecutive week with nothing produced, and that is correct.** The series is complete through 07
+and the brief says propose new topics after 07 rather than repeat. Checked the channel
+(`search?forMine=true`) and `jobs/` before anything else: seven videos, seven job folders, no gap to fill.
+
+**Checked `telegram_updates` FIRST, per the lesson the 11-24 run paid for.** That run found Andrea's "yes"
+had been sitting unread for seven days. So this run queried replies before deciding there was nothing to do:
+**David has NOT answered msg 123 of 24 Nov.** His only traffic in 6336470366 since is 7 Dec, all about Savoy
+Drugstore posts 27/28/29. Nothing was missed this time - the silence is real.
+
+**No 1 Dec or 8 Dec run is recorded anywhere.** Row c644c6e6 sat 13 days past its `next_action_at` of
+2026-11-27 with `next_action_owner` David. Two weekly firings either did not happen or left no trace. If a
+run produces nothing, it must still write the row and this file, or the lane goes quiet without anyone
+noticing - which is exactly what happened here.
+
+**NEW EVIDENCE, and it comes from the decider herself.** Andrea wrote in room -5537782973 on
+**2026-12-08 11:51:16Z** (update_id 428973210, reply_to 3405): *"I als think we need to have a plan because
+all those posts are even not been seen on linkedin , need to change the startegy"*. That is the iPlayGames
+decider independently naming reach as the problem, one week after we recommended distribution over new
+episodes. Her room is busy and she is responsive - 11 messages between 6 and 9 Dec, all detailed feedback on
+LinkedIn post cards (#27-#30, several rejected on design). She is not the bottleneck. **David's unanswered
+A/B choice is.**
+
+**The numbers, re-read this run against `videos?part=status,statistics`.** 20 views total across 7 videos.
+
+| # | id | privacy | views |
+|---|-----|---------|-------|
+| 01 | Mes2zHsSutE | unlisted | 1 |
+| 02 | LAkEfhBi37s | unlisted | 0 |
+| 03 | Px5KCcNsb20 | unlisted | 1 |
+| 04 | GbLU0eX94NI | **public** | 5 |
+| 05 | yeCg-O8PqO4 | **public** | 8 |
+| 06 | KYxW98HXRIs | **public** | 3 |
+| 07 | dUXo33gaR3k | **public** | 2 |
+
+Total was 7 on 17 Nov, so **13 views in the 16 days since 04-07 went public**. Going public helped and is
+nowhere near enough on its own: a public video nobody links to is still invisible. 01, 02 and 03 stay
+unlisted on the "studios" wording (`app_state.wording_rule_iplaygames`) - unchanged, still Andrea's call,
+still needs a re-render not a `videos.update`.
+
+**The embed targets are now concrete, read off the live route files** (Lovable 9195fa30-54e2-4313-915c-a202e7382b75,
+`src/routes/`), so David is approving a plan and not a direction:
+
+| video | page | why |
+|-------|------|-----|
+| 06 evaluate before you sign | `/guides/hub88-alternatives` | the video was scripted from this page |
+| 07 from signed to live | `/guides/casino-game-integration` | same four-steps subject |
+| 04 one tag, live jackpot | `/igaming-api` | the widget/API page |
+| 05 bonus engine | `/` (homepage) | bonus engine is in HomeContent |
+
+Plus a channel playlist, channel art, and one LinkedIn post on page 139353974 - **the post only on Andrea's
+approval**, and given her 6-9 Dec feedback the creative would have to be better than the cards she has been
+rejecting.
+
+**What was sent.** David in 6336470366, **msg 139, 2026-12-10 07:03:03Z**, via the Zapier Telegram bot
+(works for his private chat). Short, in Hebrew, with Andrea's 8 Dec quote as the reason the choice matters
+now, and the A/B kept answerable: A = distribution (recommended), B = new episodes. Nothing was sent to
+Andrea this run - she has no open question from us and an unprompted ping while she is mid-feedback on
+LinkedIn cards would add noise.
+
+**Nothing was published, uploaded, flipped or changed this run.** Registry row c644c6e6: `next_action_at`
+2026-12-15, `next_action_owner` David, outcome appended.
+
+**Carry forward:** @Monsterslotreportbot is still not in room -5537782973; the hub send path
+(`POST /api/public/hooks/telegram-send` from B2BLeeds) remains the working route for her room, and the
+400-character group cap still applies there. Not re-tested this run - no message to her was needed.
 
 ## 2026-11-24 run: Andrea had already said yes, a week ago. 04-07 are now public
 
