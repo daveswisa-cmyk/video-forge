@@ -23,11 +23,40 @@ their YouTube descriptions. See the 2026-11-24 run section below.
 
 After 07: propose new topics to David instead of repeating.
 
-**LATEST RUN: 2026-12-10.** Series complete through 07; no 08. The open item is David's
-A/B choice (distribution vs new episodes), unanswered since 24 Nov and re-asked 10 Dec.
-Read the 2026-12-10 section below before doing anything in this lane.
+**LATEST RUN: 2026-12-15.** Series complete through 07; no 08. David's A/B choice (distribution vs new
+episodes) is still unanswered, but this time it carries a DEFAULT: **no reply by 2026-12-22 = A (distribution).**
+Read the 2026-12-15 section below before doing anything in this lane.
 
 Scene starts for 06 (30 fps): 0.000, 10.600, 33.133, 56.567, 79.333, 100.000 s; total 116.667 s.
+
+## 2026-12-15 run: fourth week with no 08, and the open question now has a default
+
+**Checked `telegram_updates` first.** David has not answered msg 139 (10 Dec). He did send a bare "2"
+(14 Dec 03:00Z) and "1" (14 Dec 07:26Z), but to the HUB bot, not the Zapier bot that carried the A/B question;
+the hub answered "I have no open question here". The options were A/B and he sent both numbers, so neither is
+read as an answer.
+
+**Andrea raised two things on 14 Dec, both already owned by other lanes and waiting on her - do not duplicate:**
+- `creative_requests` 323: the site still promises a **free sandbox** in ~8 places and it is pulling unqualified
+  leads (60 days: 71 leads, 1 demo booked, 0 meetings, per that row's note). Fix proposed in room msg 3838
+  (remove the promise site-wide, add qualification questions); default to option 1 at 2026-12-15 13:51Z, then
+  handed to Max for the site. The YouTube CTAs already say "Book a walkthrough", so nothing in this series
+  needs changing for it.
+- `creative_requests` 326: LinkedIn follower plan (baseline 12, goal 150 by 31 Jan), sent as msgs 3861-3863.
+
+**Views, re-read 15 Dec:** 22 total - 01:1, 02:0, 03:1 (unlisted); 04:5, 05:9, 06:3, 07:3 (public). +2 in 5 days.
+
+**What was sent.** David only, msg **154**, 2026-12-15 07:07:33Z, Zapier bot, Hebrew. Instead of a third
+identical ask it states a default: no answer by **22 Dec** = A. Under A the next run does exactly this and no more:
+1. Offer Andrea, in her room (hub send path, <=400 chars), the four public videos as material for her LinkedIn
+   reach plan (request 326). Any LinkedIn post still goes through her; nothing publishes on our word.
+2. Build a channel playlist of 04-07 only if she agrees (public-facing).
+3. **Site embeds wait** until the free-sandbox fix (request 323) has landed on iplaygames.ai - it touches the
+   same Lovable project and the same guide pages, and site changes go one at a time.
+If David answers B, script 08 from the topics listed in the 2026-11-24 section.
+
+Nothing sent to Andrea this run (she already has two open questions from us). Nothing published, uploaded or
+changed. Registry row c644c6e6: `next_action_at` 2026-12-22, owner David, outcome appended.
 
 ## 2026-12-10 run: still no video 08, and the lane is now blocked on David, not on Andrea
 
