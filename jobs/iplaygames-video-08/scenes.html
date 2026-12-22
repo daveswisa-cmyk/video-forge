@@ -1,0 +1,189 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:"InterV";src:url("file:///root/.fonts/InterVariable.ttf");font-weight:100 900}
+  @font-face{font-family:"JBM";src:url("file:///root/.fonts/JetBrainsMono-Regular.ttf")}
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F8F9FC;font-family:"InterV","Inter",system-ui,sans-serif;color:#1F2937}
+  .scene{position:absolute;inset:0;opacity:0}
+  .scene.on{opacity:1}
+  .a{opacity:0;transform:translateY(24px)}
+  .mono{font-family:"JBM","JetBrains Mono",monospace}
+  .card{background:#fff;border:1px solid #E5E7EB;border-radius:24px;box-shadow:0 30px 80px rgba(17,24,39,.08)}
+  .muted{color:#6B7280}
+  .purple{color:#8B5CF6}.blue{color:#3B82F6}
+  .chip{display:inline-block;padding:10px 22px;border-radius:999px;background:#fff;border:1px solid #E5E7EB;font-weight:600;font-size:26px;color:#374151}
+  .kicker{display:inline-flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;background:#fff;border:1px solid #E5E7EB;font-size:24px;color:#4B5563}
+  .kicker i{width:10px;height:10px;border-radius:50%;background:#8B5CF6;display:inline-block}
+  .bg-glow{position:absolute;width:1100px;height:1100px;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none}
+  .g1{background:#C4B5FD;left:-400px;top:-300px}.g2{background:#BFDBFE;right:-450px;bottom:-400px}
+  h1{font-size:84px;line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0;text-align:center}
+  h2{font-size:64px;line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:0}
+  .tile{background:#fff;border:1px solid #E5E7EB;border-radius:20px;box-shadow:0 18px 50px rgba(17,24,39,.07);padding:28px 32px;display:flex;align-items:flex-start;gap:26px}
+  .tile b{display:block;font-size:34px;font-weight:800;letter-spacing:-.01em}
+  .tile small{display:block;font-size:25px;color:#6B7280;margin-top:8px;line-height:1.4}
+  .ic{flex:none;width:60px;height:60px;border-radius:16px;background:#F5F3FF;border:1px solid #DDD6FE;display:flex;align-items:center;justify-content:center}
+  .ic svg{width:32px;height:32px;fill:none;stroke:#7C3AED;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  /* s2 */
+  .file{position:absolute;width:760px;padding:26px 32px 28px;box-sizing:border-box}
+  .file .t{display:flex;justify-content:space-between;align-items:center;font-size:27px;font-weight:700;margin-bottom:18px}
+  .file .t span{font-weight:500;font-size:22px;color:#6B7280}
+  .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .cols div{font-size:23px;padding:10px 12px;border-radius:10px;background:#F3F4F6;color:#374151;white-space:nowrap}
+  .cols u{display:block;height:14px;border-radius:7px;background:#E5E7EB;text-decoration:none;margin:4px 12px 0 2px}
+  /* s3 */
+  .prov{width:300px;padding:20px 0;text-align:center;font-size:27px;font-weight:600;color:#374151;background:#fff;border:1px solid #E5E7EB;border-radius:16px}
+  .api{width:300px;height:300px;border-radius:40px;background:linear-gradient(135deg,#8B5CF6,#3B82F6);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(99,72,220,.28)}
+  .row{display:flex;align-items:center;gap:20px;padding:24px 0;border-top:1px solid #EEF0F4;font-size:30px;font-weight:700}
+  .row i{width:14px;height:14px;border-radius:50%;background:#8B5CF6;flex:none}
+  /* s4 */
+  .view{padding:22px 28px;border-radius:18px;border:1px solid #E5E7EB;background:#fff;margin-bottom:20px;width:480px;box-sizing:border-box}
+  .view b{display:block;font-size:32px;font-weight:800}
+  .view small{display:block;font-size:24px;color:#6B7280;margin-top:6px;line-height:1.35}
+  .view.now{border-color:#A78BFA;background:#F5F3FF}
+  .kp{flex:1;border:1px solid #E5E7EB;border-radius:16px;padding:20px 24px;transition:none}
+  .kp small{font-size:24px;color:#6B7280;font-weight:600}
+  .kp svg{display:block;margin-top:14px;width:100%;height:46px}
+  .tab{padding:9px 22px;border-radius:12px;font-size:24px;font-weight:600;color:#6B7280;border:1px solid transparent}
+  .tab.now{background:#F5F3FF;border-color:#DDD6FE;color:#7C3AED}
+  .step{flex:1;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:18px;padding:26px 24px;text-align:center;font-size:32px;font-weight:800}
+</style></head>
+<body>
+<div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+
+<!-- S1 title -->
+<div class="scene" id="s1">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:52px">
+    <img class="a" id="s1-logo" style="height:190px" src="LOGO_SRC">
+    <h1 class="a" id="s1-line">Which of your games<br><span class="purple">are actually working?</span></h1>
+    <div class="a" id="s1-sub" style="font-size:36px;font-weight:600;color:#4B5563">Analytics and Reports, in the iPlayGames back office</div>
+  </div>
+</div>
+
+<!-- S2 the problem: one report format per provider -->
+<div class="scene" id="s2">
+  <div style="position:absolute;left:140px;top:300px;width:740px">
+    <div class="a kicker" id="s2-k"><i></i>Direct integrations</div>
+    <h2 class="a" id="s2-h" style="margin-top:30px">One back office<br><span class="muted">per provider.</span></h2>
+    <div class="a" id="s2-note" style="margin-top:48px;font-size:30px;color:#6B7280;line-height:1.5">To compare two games, someone exports<br>two files and lines them up by hand.</div>
+  </div>
+  <div class="a card file" id="s2-f1" style="left:1010px;top:130px"><div class="t">Provider A<span>its own format</span></div><div class="cols"><div class="mono">round_id</div><div class="mono">stake</div><div class="mono">win</div><div class="mono">ccy</div><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div></div>
+  <div class="a card file" id="s2-f2" style="left:1010px;top:400px"><div class="t">Provider B<span>its own format</span></div><div class="cols"><div class="mono">spin</div><div class="mono">bet</div><div class="mono">payout</div><div class="mono">time</div><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div></div>
+  <div class="a card file" id="s2-f3" style="left:1010px;top:670px"><div class="t">The next provider<span>one more file</span></div><div class="cols"><div class="mono">txn</div><div class="mono">debit</div><div class="mono">credit</div><div class="mono">game</div><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div></div>
+</div>
+
+<!-- S3 one reporting surface -->
+<div class="scene" id="s3">
+  <div style="position:absolute;left:0;right:0;top:110px;text-align:center">
+    <div class="a kicker" id="s3-k"><i></i>Through one API</div>
+    <h2 class="a" id="s3-h" style="margin-top:26px">One reporting surface <span class="muted">across 100+ game providers.</span></h2>
+  </div>
+  <div style="position:absolute;left:140px;top:400px;display:flex;flex-direction:column;gap:22px">
+    <div class="a prov" id="s3-p1">Game provider</div><div class="a prov" id="s3-p2">Game provider</div><div class="a prov" id="s3-p3">Game provider</div><div class="a prov" id="s3-p4" style="color:#7C3AED;border-color:#DDD6FE;background:#F5F3FF">100+ in total</div>
+  </div>
+  <svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none" fill="none" stroke="#C4B5FD" stroke-width="4" stroke-linecap="round">
+    <path class="ln" id="s3-l1" pathLength="1" d="M450 438 C540 438 560 590 650 590"/><path class="ln" id="s3-l2" pathLength="1" d="M450 534 C540 534 560 600 650 600"/><path class="ln" id="s3-l3" pathLength="1" d="M450 630 C540 630 560 616 650 616"/><path class="ln" id="s3-l4" pathLength="1" d="M450 726 C540 726 560 628 650 628"/>
+    <path class="ln" id="s3-l5" pathLength="1" d="M970 608 L1100 608"/>
+  </svg>
+  <div class="a api" id="s3-api" style="position:absolute;left:660px;top:458px"><div style="font-size:32px;font-weight:600;opacity:.92">Universal</div><div style="font-size:52px;font-weight:800;letter-spacing:-.02em">Game API</div></div>
+  <div class="a card" id="s3-card" style="position:absolute;left:1110px;top:400px;width:670px;box-sizing:border-box;padding:34px 42px 20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><div style="font-size:34px;font-weight:800">Analytics and Reports</div><div class="a" id="s3-live" style="font-size:23px;font-weight:700;color:#7C3AED;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:999px;padding:7px 18px">Real time</div></div>
+    <div class="a row" id="s3-r1"><i></i>Live activity</div>
+    <div class="a row" id="s3-r2"><i style="background:#3B82F6"></i>GGR</div>
+    <div class="a row" id="s3-r3"><i></i>Player-level breakdowns</div>
+  </div>
+</div>
+
+<!-- S4 look by game, provider, player -->
+<div class="scene" id="s4">
+  <div style="position:absolute;left:140px;top:190px;width:560px">
+    <div class="a kicker" id="s4-k"><i></i>Start with the question</div>
+    <h2 class="a" id="s4-h" style="margin-top:26px;font-size:58px">Three ways<br><span class="muted">to look.</span></h2>
+    <div style="margin-top:44px">
+      <div class="a view" id="s4-v1"><b>By game</b><small>Which titles earn their place?</small></div>
+      <div class="a view" id="s4-v2"><b>By game provider</b><small>How do they compare, side by side?</small></div>
+      <div class="a view" id="s4-v3"><b>By player</b><small>Where does the activity come from?</small></div>
+    </div>
+  </div>
+  <div class="a card" id="s4-card" style="position:absolute;left:740px;top:195px;width:1040px;box-sizing:border-box;padding:38px 42px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:34px;font-weight:800">Dashboard</div><div style="display:flex;gap:8px"><div class="tab now" id="s4-d1">Day</div><div class="tab" id="s4-d2">Week</div><div class="tab" id="s4-d3">Month</div></div></div>
+    <div style="display:flex;gap:20px;margin-top:30px">
+      <div class="kp" id="s4-k1"><small>Revenue</small><svg viewBox="0 0 220 46" preserveAspectRatio="none"><path d="M2 36 C40 30 60 38 95 24 S160 22 218 8" fill="none" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
+      <div class="kp" id="s4-k2"><small>Active players</small><svg viewBox="0 0 220 46" preserveAspectRatio="none"><path d="M2 30 C30 34 70 16 110 22 S180 12 218 14" fill="none" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
+      <div class="kp" id="s4-k3"><small>Game sessions</small><svg viewBox="0 0 220 46" preserveAspectRatio="none"><path d="M2 40 C50 36 70 20 120 26 S170 10 218 6" fill="none" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:36px"><div style="font-size:28px;font-weight:700" id="s4-ct">Revenue overview</div><div style="font-size:22px;color:#6B7280">Illustrative view</div></div>
+    <div id="s4-bars" style="height:270px;margin-top:22px;display:flex;align-items:flex-end;gap:20px;border-bottom:2px solid #E5E7EB"></div>
+    <div id="s4-lab" style="display:flex;gap:20px;margin-top:14px;height:30px"></div>
+  </div>
+</div>
+
+<!-- S5 make it work without you -->
+<div class="scene" id="s5">
+  <div style="position:absolute;left:140px;top:330px;width:660px">
+    <div class="a kicker" id="s5-k"><i></i>Analytics and Reports</div>
+    <h2 class="a" id="s5-h" style="margin-top:30px">Set it once.<br><span class="muted">Let it report to you.</span></h2>
+  </div>
+  <div style="position:absolute;left:900px;top:140px;width:880px;display:flex;flex-direction:column;gap:24px">
+    <div class="a tile" id="s5-t1"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div><div><b>Custom dashboards</b><small>The numbers your team checks every day.</small></div></div>
+    <div class="a tile" id="s5-t2"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b>Scheduled reports</b><small>Nobody has to remember the export.</small></div></div>
+    <div class="a tile" id="s5-t3"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg></div><div><b>Real-time alerts</b><small>A change reaches you first.</small></div></div>
+    <div class="a tile" id="s5-t4"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><div><b>Reporting API</b><small>The same numbers, in your own data tools.</small></div></div>
+  </div>
+</div>
+
+<!-- S6 close -->
+<div class="scene" id="s6">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px">
+    <img class="a" id="s6-logo" style="height:170px" src="LOGO_SRC">
+    <div style="width:1300px;display:flex;gap:22px">
+      <div class="a step" id="s6-a">One integration</div><div class="a step" id="s6-b">One back office</div><div class="a step" id="s6-c">One set of numbers</div>
+    </div>
+    <div class="a" id="s6-l1" style="font-size:44px;font-weight:800;margin-top:12px">Book a walkthrough</div>
+    <div class="a" id="s6-l2" style="font-size:38px;font-weight:600;color:#374151">iplaygames.ai <span class="muted" style="margin:0 22px">&middot;</span> hello@iplaygames.ai</div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>{t=clamp(t,0,1);return 1-Math.pow(1-t,3)};
+function fadeIn(id,t0,t,dur=0.7,dy=24){const e=$(id);const p=ease((t-t0)/dur);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*dy}px)`;}
+function draw(id,t0,t,dur=0.9){const e=$(id);const p=ease((t-t0)/dur);e.style.strokeDasharray='1 1';e.style.strokeDashoffset=1-p;e.style.opacity=t>t0?1:0;}
+// bar shapes only: the view is illustrative and carries no figures
+const SETS={
+  game:{n:['Game 1','Game 2','Game 3','Game 4','Game 5','Game 6'],v:[.92,.74,.61,.48,.34,.22]},
+  prov:{n:['Provider A','Provider B','Provider C','Provider D','Provider E','Provider F'],v:[.66,.88,.42,.73,.31,.55]},
+  play:{n:['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],v:[.38,.57,.81,.69,.46,.27]},
+  day:{n:['Mon','Tue','Wed','Thu','Fri','Sat'],v:[.55,.7,.44,.8,.66,.9]},
+  week:{n:['Week 1','Week 2','Week 3','Week 4','Week 5','Week 6'],v:[.48,.62,.58,.74,.82,.88]},
+  month:{n:['Jan','Feb','Mar','Apr','May','Jun'],v:[.62,.76,.58,.81,.7,.86]}};
+const bars=$('s4-bars'),lab=$('s4-lab');
+for(let i=0;i<6;i++){const b=document.createElement('div');b.style.cssText='flex:1;border-radius:12px 12px 0 0;background:linear-gradient(0deg,#8B5CF6,#3B82F6)';bars.appendChild(b);
+  const l=document.createElement('div');l.style.cssText='flex:1;text-align:center;font-size:22px;color:#6B7280;white-space:nowrap';lab.appendChild(l);}
+const SEQ=[[1.2,'game'],[6.3,'prov'],[10.5,'play'],[13.9,'day'],[18.8,'week'],[19.6,'month']];
+function chart(t){let k=0;for(let i=0;i<SEQ.length;i++)if(t>=SEQ[i][0])k=i;
+  const cur=SETS[SEQ[k][1]],prev=k?SETS[SEQ[k-1][1]].v:[0,0,0,0,0,0],p=ease((t-SEQ[k][0])/0.7);
+  for(let i=0;i<6;i++){bars.children[i].style.height=(100*(prev[i]+(cur.v[i]-prev[i])*p))+'%';lab.children[i].textContent=cur.n[i];}
+  const nm=SEQ[k][1];$('s4-ct').textContent={game:'Performance by game',prov:'Performance by game provider',play:'Player breakdown'}[nm]||'Revenue overview';
+  $('s4-d1').className='tab'+((nm!=='week'&&nm!=='month')?' now':'');$('s4-d2').className='tab'+(nm==='week'?' now':'');$('s4-d3').className='tab'+(nm==='month'?' now':'');
+  ['game','prov','play'].forEach((n,i)=>$('s4-v'+(i+1)).classList.toggle('now',nm===n));
+  [[13.9,'s4-k1'],[14.6,'s4-k2'],[15.6,'s4-k3']].forEach(([a,id])=>{const on=t>=a;$(id).style.borderColor=on?'#A78BFA':'#E5E7EB';$(id).style.background=on?'#F5F3FF':'#fff';});}
+function render(scene,t){
+  document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===scene));
+  if(scene==='s1'){fadeIn('s1-logo',0.1,t,0.8,0);fadeIn('s1-line',0.5,t,0.8);fadeIn('s1-sub',4.6,t);}
+  if(scene==='s2'){fadeIn('s2-k',0.2,t);fadeIn('s2-h',0.5,t);fadeIn('s2-f1',2.9,t,0.7,30);fadeIn('s2-f2',5.0,t,0.7,30);
+    fadeIn('s2-note',7.6,t);fadeIn('s2-f3',13.2,t,0.7,30);}
+  if(scene==='s3'){fadeIn('s3-k',0.2,t);
+    fadeIn('s3-p1',1.5,t,0.6);fadeIn('s3-p2',1.8,t,0.6);fadeIn('s3-p3',2.1,t,0.6);fadeIn('s3-p4',2.4,t,0.6);
+    fadeIn('s3-api',3.2,t,0.7);draw('s3-l1',3.6,t);draw('s3-l2',3.7,t);draw('s3-l3',3.8,t);draw('s3-l4',3.9,t);
+    fadeIn('s3-h',6.7,t);draw('s3-l5',7.4,t,0.6);fadeIn('s3-card',7.8,t);
+    fadeIn('s3-r1',11.6,t);fadeIn('s3-r2',13.0,t);fadeIn('s3-r3',14.1,t);fadeIn('s3-live',15.9,t);}
+  if(scene==='s4'){fadeIn('s4-k',0.2,t);fadeIn('s4-h',0.4,t);fadeIn('s4-card',0.8,t);
+    fadeIn('s4-v1',2.4,t);fadeIn('s4-v2',6.2,t);fadeIn('s4-v3',10.4,t);chart(t);}
+  if(scene==='s5'){fadeIn('s5-k',0.2,t);fadeIn('s5-h',0.4,t);
+    fadeIn('s5-t1',2.2,t,0.7,30);fadeIn('s5-t2',6.4,t,0.7,30);fadeIn('s5-t3',10.4,t,0.7,30);fadeIn('s5-t4',14.5,t,0.7,30);}
+  if(scene==='s6'){fadeIn('s6-logo',0.0,t,0.7,0);fadeIn('s6-a',0.4,t);fadeIn('s6-b',1.5,t);fadeIn('s6-c',2.7,t);fadeIn('s6-l1',4.3,t);fadeIn('s6-l2',7.7,t);}
+}
+window.render=render;
+</script>
+</body></html>
