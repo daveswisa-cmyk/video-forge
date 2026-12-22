@@ -1,0 +1,43 @@
+{
+ "fps": 30,
+ "voice": "bm_george",
+ "speed": 0.95,
+ "lang": "en-gb",
+ "scenes": [
+  {
+   "id": "s1",
+   "hold": 0.6,
+   "text": "Which of your games are actually working? One place to find out: Analytics and Reports, in the iPlay Games back office."
+  },
+  {
+   "id": "s2",
+   "hold": 1.0,
+   "text": "Connect to every game provider directly, and each one brings its own back office and its own report format. To compare two games, someone exports two files and lines them up by hand. Then the next provider goes live, and there is one more file."
+  },
+  {
+   "id": "s3",
+   "hold": 1.0,
+   "text": "With an aggregator, all game activity already flows through one API. So iPlay Games gives you one reporting surface across more than a hundred game providers. Live activity, G G R and player-level breakdowns, in real time, in one back office."
+  },
+  {
+   "id": "s4",
+   "hold": 1.0,
+   "text": "Start with the question you have. Look by game, to see which titles earn their place in the lobby. Look by game provider, to compare performance side by side. Look by player, to see where the activity comes from. Revenue, active players and game sessions sit on one dashboard, by day, by week or by month."
+  },
+  {
+   "id": "s5",
+   "hold": 1.0,
+   "text": "Then make it work without you. Build custom dashboards for the numbers your team checks every day. Schedule reports, so nobody has to remember the export. Set real-time alerts, so a change reaches you first. And if your data team wants the same numbers in its own tools, there is a reporting API."
+  },
+  {
+   "id": "s6",
+   "hold": 2.0,
+   "text": "One integration, one back office, one set of numbers. Book a walkthrough with our team at iplaygames dot A I, and ask to see the reports. iPlay Games."
+  }
+ ],
+ "logo_urls": [
+  "https://www.iplaygames.ai/brand-kit/iplaygames-logo-transparent.png",
+  "https://www.iplaygames.ai/brand-kit/iplaygames-logo-2532x772.png",
+  "https://yt3.ggpht.com/lhir7FRDWZyFyhyTQJq7WUTqJkXIX6TZ1kQaEB-nX9aJSLJW3yMOtWtbzr5uHqHmUIqeLaisIA=s800-c-k-c0x00ffffff-no-rj"
+ ]
+}
