@@ -1,0 +1,151 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:"InterV";src:url("file:///root/.fonts/InterVariable.ttf");font-weight:100 900}
+  @font-face{font-family:"JBM";src:url("file:///root/.fonts/JetBrainsMono-Regular.ttf")}
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F8F9FC;font-family:"InterV","Inter",system-ui,sans-serif;color:#1F2937}
+  .scene{position:absolute;inset:0;opacity:0}
+  .scene.on{opacity:1}
+  .a{opacity:0;transform:translateY(24px)}
+  .mono{font-family:"JBM","JetBrains Mono",monospace}
+  .card{background:#fff;border:1px solid #E5E7EB;border-radius:24px;box-shadow:0 30px 80px rgba(17,24,39,.08)}
+  .muted{color:#6B7280}
+  .purple{color:#8B5CF6}.blue{color:#3B82F6}
+  .chip{display:inline-block;padding:10px 22px;border-radius:999px;background:#fff;border:1px solid #E5E7EB;font-weight:600;font-size:26px;color:#374151}
+  .kicker{display:inline-flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;background:#fff;border:1px solid #E5E7EB;font-size:24px;color:#4B5563}
+  .kicker i{width:10px;height:10px;border-radius:50%;background:#8B5CF6;display:inline-block}
+  .bg-glow{position:absolute;width:1100px;height:1100px;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none}
+  .g1{background:#C4B5FD;left:-400px;top:-300px}.g2{background:#BFDBFE;right:-450px;bottom:-400px}
+  h1{font-size:84px;line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0;text-align:center}
+  h2{font-size:64px;line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:0}
+  .tile{background:#fff;border:1px solid #E5E7EB;border-radius:20px;box-shadow:0 18px 50px rgba(17,24,39,.07);padding:28px 32px;display:flex;align-items:flex-start;gap:26px}
+  .tile b{display:block;font-size:34px;font-weight:800;letter-spacing:-.01em}
+  .tile small{display:block;font-size:25px;color:#6B7280;margin-top:8px;line-height:1.4}
+  .ic{flex:none;width:60px;height:60px;border-radius:16px;background:#F5F3FF;border:1px solid #DDD6FE;display:flex;align-items:center;justify-content:center}
+  .ic svg{width:32px;height:32px;fill:none;stroke:#7C3AED;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .layer{width:820px;box-sizing:border-box;padding:38px 42px}
+  .layer .t{font-size:40px;font-weight:800;letter-spacing:-.02em}
+  .layer .s{font-size:26px;color:#6B7280;margin-top:6px}
+  .pills{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+  .pill{padding:13px 24px;border-radius:14px;background:#F3F4F6;font-size:27px;font-weight:600;color:#374151;white-space:nowrap}
+  .pill.p{background:#F5F3FF;color:#7C3AED}
+  .opt{position:absolute;top:420px;width:790px;height:470px;box-sizing:border-box;padding:42px 46px}
+  .opt .t{font-size:42px;font-weight:800;letter-spacing:-.02em}
+  .stack{display:flex;gap:16px;margin:26px 0 12px}
+  .blk{flex:1;padding:18px 0;border-radius:14px;text-align:center;font-size:27px;font-weight:700;color:#fff;background:#8B5CF6}
+  .blk.b{background:#3B82F6}
+  .joined{gap:0}.joined .blk:first-child{border-radius:14px 0 0 14px}.joined .blk:last-child{border-radius:0 14px 14px 0;background:#8B5CF6;border-left:2px solid #A78BFA}
+  .pt{display:flex;gap:18px;align-items:flex-start;font-size:30px;font-weight:600;line-height:1.35;margin-top:22px}
+  .pt i{flex:none;font-style:normal;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:800;background:#F5F3FF;color:#7C3AED;margin-top:1px}
+  .pt.m i{background:#F3F4F6;color:#6B7280}.pt.m{color:#4B5563}
+  .gp{position:absolute;left:1000px;width:270px;padding:20px 0;text-align:center;font-size:27px;font-weight:600;color:#374151;background:#fff;border:1px solid #E5E7EB;border-radius:16px}
+  .st{flex:1;padding:34px 20px;text-align:center}.st b{display:block;font-size:66px;font-weight:800;letter-spacing:-.03em;color:#7C3AED}.st small{font-size:27px;color:#4B5563;font-weight:600}
+  .step{flex:1;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:18px;padding:26px 24px;text-align:center;font-size:32px;font-weight:800}
+</style></head>
+<body>
+<div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+
+<!-- S1 title -->
+<div class="scene" id="s1">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:52px">
+    <img class="a" id="s1-logo" style="height:190px" src="LOGO_SRC">
+    <h1 class="a" id="s1-line">Platform or content layer:<br><span class="purple">what are you buying?</span></h1>
+    <div class="a" id="s1-sub" style="font-size:36px;font-weight:600;color:#4B5563">One question to answer before you compare vendors</div>
+  </div>
+</div>
+
+<!-- S2 two layers -->
+<div class="scene" id="s2">
+  <div style="position:absolute;left:140px;top:360px;width:720px">
+    <div class="a kicker" id="s2-k"><i></i>Start here</div>
+    <h2 class="a" id="s2-h" style="margin-top:30px">Two layers.<br><span class="muted">Two different jobs.</span></h2>
+    <div class="a" id="s2-n" style="margin-top:44px;font-size:32px;color:#4B5563;line-height:1.5;font-weight:600">Several vendors sell both.<br>Check which one you are looking at.</div>
+  </div>
+  <div style="position:absolute;left:960px;top:200px;display:flex;flex-direction:column;gap:36px">
+    <div class="a card layer" id="s2-a"><div class="t">Platform</div><div class="s">Runs the operation</div><div class="pills"><div class="a pill" id="s2-a1">Player accounts</div><div class="a pill" id="s2-a2">Payments</div><div class="a pill" id="s2-a3">KYC</div><div class="a pill" id="s2-a4">CRM</div><div class="a pill" id="s2-a5">Back office</div></div></div>
+    <div class="a card layer" id="s2-b" style="border-color:#A78BFA"><div class="t purple">Aggregation</div><div class="s">Solves content</div><div class="pills"><div class="a pill p" id="s2-b1">Games in your lobby</div><div class="a pill p" id="s2-b2">Correct balances</div><div class="a pill p" id="s2-b3">Correct reporting</div></div></div>
+  </div>
+</div>
+
+<!-- S3 one vendor or two -->
+<div class="scene" id="s3">
+  <div style="position:absolute;left:0;right:0;top:150px;text-align:center">
+    <div class="a kicker" id="s3-k"><i></i>Platform and content</div>
+    <h2 class="a" id="s3-h" style="margin-top:28px">One vendor, <span class="muted">or two?</span></h2>
+  </div>
+  <div class="a card opt" id="s3-a" style="left:140px"><div class="t">One vendor for both</div><div class="stack joined"><div class="blk">Platform</div><div class="blk">Content</div></div>
+    <div class="a pt" id="s3-a1"><i>+</i>Fewer contracts, fewer integration seams</div>
+    <div class="a pt m" id="s3-a2"><i>&minus;</i>Changing your mind later costs more</div>
+    <div class="a pt m" id="s3-a3"><i>&minus;</i>You may buy more than you need</div></div>
+  <div class="a card opt" id="s3-b" style="left:990px"><div class="t">Two vendors</div><div class="stack"><div class="blk">Platform</div><div class="blk b">Content</div></div>
+    <div class="a pt" id="s3-b1"><i>+</i>Replace one layer, keep the other</div>
+    <div class="a pt m" id="s3-b2"><i>&minus;</i>The integration between them is yours to own</div></div>
+</div>
+
+<!-- S4 how the games arrive -->
+<div class="scene" id="s4">
+  <div style="position:absolute;left:140px;top:240px;width:760px">
+    <div class="a kicker" id="s4-k"><i></i>Then the games</div>
+    <h2 class="a" id="s4-h" style="margin-top:30px">How do they <span class="muted">arrive?</span></h2>
+    <div class="a tile" id="s4-t1" style="margin-top:46px;width:720px;box-sizing:border-box"><div><b>Direct</b><small>A handful of game providers bring your revenue, and you have engineers to maintain each connection.</small></div></div>
+    <div class="a tile" id="s4-t2" style="margin-top:26px;width:720px;box-sizing:border-box;border-color:#A78BFA;background:#F5F3FF"><div><b class="purple">Hybrid</b><small>Direct where the volume justifies it.<br>Aggregated for everything else.</small></div></div>
+  </div>
+  <svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none" fill="none" stroke-width="5" stroke-linecap="round">
+    <path id="s4-l1" pathLength="1" stroke="#3B82F6" d="M1270 233 C1420 233 1480 470 1580 500"/>
+    <g stroke="#A78BFA"><path id="s4-l2" pathLength="1" d="M1270 483 C1310 483 1310 640 1345 650"/><path id="s4-l3" pathLength="1" d="M1270 603 C1310 603 1310 655 1345 660"/><path id="s4-l4" pathLength="1" d="M1270 723 C1310 723 1310 685 1345 680"/><path id="s4-l5" pathLength="1" d="M1270 843 C1310 843 1310 700 1345 690"/><path id="s4-l6" pathLength="1" d="M1515 670 C1550 670 1550 570 1580 560"/></g>
+  </svg>
+  <div class="a gp" id="s4-p1" style="top:200px;border-color:#93C5FD">High volume</div>
+  <div class="a gp" id="s4-p2" style="top:450px">Game provider</div><div class="a gp" id="s4-p3" style="top:570px">Game provider</div><div class="a gp" id="s4-p4" style="top:690px">Game provider</div><div class="a gp" id="s4-p5" style="top:810px">Everything else</div>
+  <div class="a" id="s4-ag" style="position:absolute;left:1350px;top:600px;width:165px;height:140px;border-radius:26px;background:linear-gradient(135deg,#8B5CF6,#3B82F6);color:#fff;font-weight:800;font-size:25px;display:flex;align-items:center;justify-content:center;text-align:center">One<br>API</div>
+  <div class="a card" id="s4-lb" style="position:absolute;left:1590px;top:430px;width:190px;height:200px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;font-size:32px;font-weight:800;line-height:1.25">Your<br>lobby</div>
+</div>
+
+<!-- S5 where iPlayGames fits -->
+<div class="scene" id="s5">
+  <div style="position:absolute;left:0;right:0;top:130px;text-align:center">
+    <div class="a kicker" id="s5-k"><i></i>Where iPlayGames fits</div>
+    <h2 class="a" id="s5-h" style="margin-top:28px">We are <span class="purple">the content layer.</span></h2>
+  </div>
+  <div style="position:absolute;left:260px;top:390px;width:1400px;display:flex;gap:26px">
+    <div class="a card st" id="s5-1"><b>One</b><small>Universal Game API</small></div>
+    <div class="a card st" id="s5-2"><b>15,000+</b><small>games</small></div>
+    <div class="a card st" id="s5-3"><b>100+</b><small>game providers</small></div>
+  </div>
+  <div style="position:absolute;left:260px;top:630px;width:1400px;display:flex;gap:26px">
+    <div class="a step" id="s5-4">Bonuses</div><div class="a step" id="s5-5">Jackpots</div><div class="a step" id="s5-6">Real-time reporting</div>
+  </div>
+  <div class="a" id="s5-n" style="position:absolute;left:260px;top:810px;width:1400px;text-align:center;font-size:32px;line-height:1.5;color:#4B5563;font-weight:600">Want accounts, payments and games from a single vendor?<br>A broader suite may suit you better.</div>
+</div>
+
+<!-- S6 close -->
+<div class="scene" id="s6">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px">
+    <img class="a" id="s6-logo" style="height:170px" src="LOGO_SRC">
+    <div style="width:1240px;display:flex;gap:22px"><div class="a step" id="s6-a">Know what you are buying</div><div class="a step" id="s6-b">Compare like with like</div></div>
+    <div class="a" id="s6-l1" style="font-size:44px;font-weight:800;margin-top:12px">Book a walkthrough</div>
+    <div class="a" id="s6-l2" style="font-size:38px;font-weight:600;color:#374151">iplaygames.ai <span class="muted" style="margin:0 22px">&middot;</span> hello@iplaygames.ai</div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>{t=clamp(t,0,1);return 1-Math.pow(1-t,3)};
+function fadeIn(id,t0,t,dur=0.7,dy=24){const e=$(id);const p=ease((t-t0)/dur);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*dy}px)`;}
+function draw(id,t0,t,dur=0.9){const e=$(id);const p=ease((t-t0)/dur);e.style.strokeDasharray='1 1';e.style.strokeDashoffset=1-p;e.style.opacity=t>t0?1:0;}
+const T={
+ s1:[['s1-logo',0.1,0.8,0],['s1-line',0.5,0.8],['s1-sub',3.0]],
+ s2:[['s2-k',0.2],['s2-h',0.4],['s2-a',2.0],['s2-a1',3.0],['s2-a2',4.1],['s2-a3',4.8],['s2-a4',5.6],['s2-a5',6.9],['s2-b',8.4],['s2-b1',10.6],['s2-b2',12.2],['s2-b3',13.2],['s2-n',15.0]],
+ s3:[['s3-k',0.2],['s3-h',0.4],['s3-a',0.9],['s3-a1',2.2],['s3-a2',5.5],['s3-a3',9.2],['s3-b',11.4],['s3-b1',12.2],['s3-b2',15.0]],
+ s4:[['s4-k',0.2],['s4-h',0.4],['s4-t1',3.5],['s4-p1',4.2],['s4-lb',4.8],['s4-t2',12.2],['s4-p2',12.8],['s4-p3',13.0],['s4-p4',13.2],['s4-p5',13.4],['s4-ag',16.4]],
+ s5:[['s5-k',0.2],['s5-h',2.8],['s5-1',4.4],['s5-2',6.4],['s5-3',8.5],['s5-4',10.9],['s5-5',11.6],['s5-6',12.3],['s5-n',16.4]],
+ s6:[['s6-logo',0.0,0.7,0],['s6-a',0.4],['s6-b',2.0],['s6-l1',5.6],['s6-l2',6.6]]};
+const D={s4:[['s4-l1',5.3],['s4-l2',16.8],['s4-l3',16.9],['s4-l4',17.0],['s4-l5',17.1],['s4-l6',17.6]]};
+function render(scene,t){
+  document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===scene));
+  (T[scene]||[]).forEach(([id,a,dur,dy])=>fadeIn(id,a,t,dur===undefined?0.7:dur,dy===undefined?24:dy));
+  (D[scene]||[]).forEach(([id,a])=>draw(id,a,t));
+}
+window.render=render;
+</script>
+</body></html>
