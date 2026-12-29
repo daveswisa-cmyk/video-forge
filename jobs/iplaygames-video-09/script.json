@@ -1,0 +1,43 @@
+{
+ "fps": 30,
+ "voice": "bm_george",
+ "speed": 0.95,
+ "lang": "en-gb",
+ "scenes": [
+  {
+   "id": "s1",
+   "hold": 0.6,
+   "text": "Before you compare casino game vendors, answer one question. Which part of the problem are you actually buying?"
+  },
+  {
+   "id": "s2",
+   "hold": 1.0,
+   "text": "There are two layers. A platform runs player accounts, payments, K Y C, C R M and the back office. Aggregation solves content. It gets games into your lobby, and keeps money and reporting correct. Several vendors sell both, so check which one you are looking at before you compare."
+  },
+  {
+   "id": "s3",
+   "hold": 1.0,
+   "text": "One vendor for both means fewer contracts and fewer integration seams. It also makes changing your mind later more expensive, and you may buy more than you need. Two vendors let you replace one layer and keep the other. But the integration between them is yours to own."
+  },
+  {
+   "id": "s4",
+   "hold": 1.0,
+   "text": "Next, decide how the games arrive. Direct integrations make sense when your revenue sits with a handful of game providers, and you have engineers to maintain each connection. For most operators, the practical answer is a hybrid. Direct where the volume justifies it, aggregated for everything else."
+  },
+  {
+   "id": "s5",
+   "hold": 1.0,
+   "text": "So where does iPlay Games fit? We are the content layer. One Universal Game API, more than fifteen thousand games, over a hundred game providers. Bonuses, jackpots and real-time reporting come through the same integration. If you want accounts, payments and games from a single vendor, a broader suite may suit you better."
+  },
+  {
+   "id": "s6",
+   "hold": 2.0,
+   "text": "Know what you are buying, then compare like with like. When you want to see our side of it, book a walkthrough at iplaygames dot A I. iPlay Games."
+  }
+ ],
+ "logo_urls": [
+  "https://www.iplaygames.ai/brand-kit/iplaygames-logo-transparent.png",
+  "https://www.iplaygames.ai/brand-kit/iplaygames-logo-2532x772.png",
+  "https://yt3.ggpht.com/lhir7FRDWZyFyhyTQJq7WUTqJkXIX6TZ1kQaEB-nX9aJSLJW3yMOtWtbzr5uHqHmUIqeLaisIA=s800-c-k-c0x00ffffff-no-rj"
+ ]
+}
